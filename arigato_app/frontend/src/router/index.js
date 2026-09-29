@@ -7,6 +7,14 @@ const routes = [
         component: () => import('../components/Login.vue'),
         meta: { public: true }
     },
+
+     {
+        path: '/register',
+        name: 'Register',
+        component: () => import('../components/Register.vue'),
+        meta: { public: true }
+    },
+
     {
         path: '/',
         name: 'Dashboard',
@@ -39,7 +47,7 @@ const routes = [
     }
 ];
 
-const router = createRouter({
+/*const router = createRouter({
     history: createWebHistory(),
     routes
 });
@@ -51,6 +59,26 @@ router.beforeEach((to, from, next) => {
     if (!to.meta.public && !token) {
         next('/login');
     } else if (to.path === '/login' && token) {
+        next('/');
+    } else {
+        next();
+    }
+});
+
+export default router;
+*/
+
+const router = createRouter({
+    history: createWebHistory(),
+    routes
+});
+
+router.beforeEach((to, from, next) => {
+    const token = localStorage.getItem('token');
+    
+    if (!to.meta.public && !token) {
+        next('/login');
+    } else if ((to.path === '/login' || to.path === '/register') && token) {
         next('/');
     } else {
         next();
